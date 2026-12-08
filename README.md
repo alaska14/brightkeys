@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://monolabapps.gumroad.com/l/brightkeys"><img src="https://img.shields.io/badge/Get_it_on_Gumroad-%240%2B_PWYW-FF90E8?style=flat-square&logo=gumroad" alt="Get it on Gumroad"></a>
+  <a href="https://monolabapps.gumroad.com/l/brightkeys"><img src="https://img.shields.io/badge/Get_it_on_Gumroad-%242.99-FF90E8?style=flat-square&logo=gumroad" alt="Get it on Gumroad"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square" alt="License: MIT"></a>
 </p>
 
@@ -46,7 +46,7 @@ To get their keys back, users have historically had to install bloated tools lik
 ## Installation
 
 ### Get BrightKeys on Gumroad (recommended)
-**[monolabapps.gumroad.com/l/brightkeys](https://monolabapps.gumroad.com/l/brightkeys)** gives you the ready-to-use app as a DMG for **$0+ (Pay What You Want)**, plus future updates — or get all four utilities together in the **[MonoLab 4-App Bundle](https://monolabapps.gumroad.com/l/suite)**. Open the DMG and drag `BrightKeys.app` to `/Applications`.
+**[monolabapps.gumroad.com/l/brightkeys](https://monolabapps.gumroad.com/l/brightkeys)** gives you the ready-to-use app as a DMG for **$2.99**, plus future updates — or get all four utilities together in the **[MonoLab 4-App Bundle](https://monolabapps.gumroad.com/l/suite)**. Open the DMG and drag `BrightKeys.app` to `/Applications`.
 
 > **First launch:** MonoLab apps are not notarized by Apple yet. If macOS says the app can't be verified, right-click the app → **Open** (or System Settings → Privacy & Security → **Open Anyway**) once.
 
