@@ -49,6 +49,9 @@ Reopen the app and its *Keep Running / Quit* dialog also offers **Update…** on
 
 ## Installation
 
+> **Downloads:** [Gumroad](https://monolabapps.gumroad.com/l/brightkeys) is the canonical download. Each GitHub release also carries the same DMG next to a `.sha256` file — check it with `shasum -a 256 -c <name>.dmg.sha256`.
+
+
 ### Get BrightKeys on Gumroad (recommended)
 **[monolabapps.gumroad.com/l/brightkeys](https://monolabapps.gumroad.com/l/brightkeys)** gives you the ready-to-use app as a DMG for **$2.99**, plus future updates — or get all four utilities together in the **[MonoLab 4-App Bundle](https://monolabapps.gumroad.com/l/suite)**. Open the DMG and drag `BrightKeys.app` to `/Applications`.
 
