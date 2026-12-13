@@ -3,6 +3,8 @@
 #import <IOKit/hidsystem/IOHIDEventSystemClient.h>
 #import <IOKit/hid/IOHIDProperties.h>
 
+#import "UpdateChecker.h"
+
 @interface AppDelegate : NSObject <NSApplicationDelegate>
 @end
 
@@ -25,18 +27,37 @@
     }
 
     if (existingInstance) {
+        // A headless app has no menu, so this dialog is its only surface: it carries the update
+        // and bug-report paths as well as keep-running / quit.
+        NSString *current = [[NSBundle mainBundle] objectForInfoDictionaryKey:@"CFBundleShortVersionString"] ?: @"";
+        NSString *latest = [MonoLabUpdates latestKnownVersion];
+        BOOL offerUpdate = [MonoLabUpdates updateAvailable] && latest.length > 0;
+
         NSAlert *alert = [[NSAlert alloc] init];
         alert.messageText = @"bright keys. is Active";
-        alert.informativeText = @"bright keys. is running silently in the background with zero menu bar clutter, keeping your F5 and F6 keyboard brightness keys restored.\n\nWould you like to keep it running or quit?";
+        alert.informativeText = offerUpdate
+            ? [NSString stringWithFormat:@"%@ %@ is running silently in the background — %@ is available.\n\nKeep it running, update it, or quit.", @"BrightKeys", current, latest]
+            : @"bright keys. is running silently in the background with zero menu bar clutter, keeping your F5 and F6 keyboard brightness keys restored.\n\nWould you like to keep it running or quit?";
         [alert addButtonWithTitle:@"Keep Running"];
+        if (offerUpdate) [alert addButtonWithTitle:[NSString stringWithFormat:@"Update to %@...", latest]];
+        [alert addButtonWithTitle:@"Report a Bug..."];
         [alert addButtonWithTitle:@"Quit BrightKeys"];
         alert.alertStyle = NSAlertStyleInformational;
 
         [NSApp activateIgnoringOtherApps:YES];
-        if ([alert runModal] == NSAlertSecondButtonReturn) {
+        NSInteger chosen = [alert runModal] - NSAlertFirstButtonReturn;
+        NSInteger updateIndex = offerUpdate ? 1 : -1;
+        NSInteger bugIndex = offerUpdate ? 2 : 1;
+        NSInteger quitIndex = offerUpdate ? 3 : 2;
+
+        if (chosen == quitIndex) {
             [existingInstance terminate];
             [self removeKeyRemapping];
             [self sendNotificationWithTitle:@"bright keys. Stopped" message:@"F5 and F6 restored to default Apple dictation and focus."];
+        } else if (chosen == updateIndex) {
+            [[NSWorkspace sharedWorkspace] openURL:[NSURL URLWithString:@"https://monolabapps.gumroad.com/l/brightkeys"]];
+        } else if (chosen == bugIndex) {
+            [MonoLabUpdates reportProblem];
         }
         [NSApp terminate:nil];
         return;
@@ -66,6 +87,11 @@
         [self sendNotificationWithTitle:@"bright keys. Active"
                                 message:@"F5 (Dim) & F6 (Brighten) active with 0% menu bar clutter."];
     }
+
+    // Update check: once a day, one notification per new version, silent when offline.
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(20 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        [MonoLabUpdates silentCheck];
+    });
 }
 
 - (void)systemDidWake:(NSNotification *)note {
@@ -166,6 +192,14 @@ int main(int argc, const char * argv[]) {
                 return 0;
             }
         }
+        NSMutableArray<NSString *> *monolabArgs = [NSMutableArray array];
+        for (int i = 0; i < argc; i++) [monolabArgs addObject:@(argv[i])];
+        [MonoLabUpdates configureWithAppKey:@"BrightKeys"
+                                 productURL:@"https://monolabapps.gumroad.com/l/brightkeys"
+                                       repo:@"brightkeys"
+                                diagnostics:nil];
+        if ([MonoLabUpdates handleArguments:monolabArgs]) return 0;
+
         NSApplication *app = [NSApplication sharedApplication];
         AppDelegate *delegate = [[AppDelegate alloc] init];
         app.delegate = delegate;
